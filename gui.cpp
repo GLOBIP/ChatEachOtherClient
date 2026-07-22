@@ -47,13 +47,14 @@ void drawOnScreen(int startx, int starty, const char *msg) {
 
 // MAIN WINDOW
 void catchKeyboard(int startx, int starty, std::string &sendMessage,
-                   bool &message) {
+                   short &message) {
   int letter;
 
   letter = getch();
-  if (letter == 10 || letter == KEY_ENTER)
-    message = false;
-  else if (letter == 127 || letter == KEY_BACKSPACE) {
+  if (letter == 10 || letter == KEY_ENTER) {
+    message = 2;
+    return;
+  } else if (letter == 127 || letter == KEY_BACKSPACE) {
     if (!sendMessage.empty())
       sendMessage.pop_back();
   } else if (letter != ERR)
@@ -85,14 +86,21 @@ void makeMainWindow(Server &Internet, int socket) {
   int writeHeigth = LINES - 6;
   curs_set(0);
   std::string sendMessage = "";
-  bool writeMessage{true};
+  short writeMessage{1};
   while (writeMessage) {
+    // read server input
     std::string message1 = Internet.readValue(socket);
     if (!message1.empty()) {
       drawOnScreen(right, writeHeigth, message1.c_str());
       writeHeigth -= 3;
-    }
+    } // write input from keyboard
     catchKeyboard(startx, LINES - 3, sendMessage, writeMessage);
+    if (writeMessage == 2) {
+      drawOnScreen(left, writeHeigth, sendMessage.c_str());
+      writeHeigth -= 3;
+      writeMessage = 1;
+      sendMessage = "";
+    }
 
     refresh();
   }
