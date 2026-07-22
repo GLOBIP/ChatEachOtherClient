@@ -85,19 +85,18 @@ void makeMainWindow(Server &Internet, int socket) {
   std::string sendMessage = "";
   bool writeMessage{true};
   while (writeMessage) {
-
+    std::string message1 = Internet.readValue(socket);
+    if (!message1.empty()) {
+      drawOnScreen(right, writeHeigth, message1.c_str());
+      writeHeigth -= 3;
+    }
     catchKeyboard(startx, LINES - 3, sendMessage, writeMessage);
 
     refresh();
   }
-  std::string message1 = Internet.readValue(socket);
-  // drawOnScreen(left, writeHeigth, "Hello Client");
-  // writeHeigth -= 3;
-  drawOnScreen(right, writeHeigth, sendMessage.c_str());
-  writeHeigth -= 3;
+
   // drawOnScreen(right, writeHeigth, "Hello Server");
   // writeHeigth -= 3;
-  drawOnScreen(left, writeHeigth, message1.c_str());
 
   getch();
   destroy_win(under_win);

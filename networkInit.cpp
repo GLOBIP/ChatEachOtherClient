@@ -32,7 +32,7 @@ void Server::closeNetwork(int clientSocket) {
 
 std::string Server::readValue(int socket) {
   char buffer[1024] = {0};
-  ssize_t recieve = recv(socket, buffer, sizeof(buffer), 0);
+  ssize_t recieve = recv(socket, buffer, sizeof(buffer), MSG_DONTWAIT);
   std::string StringBuffer = buffer;
   return StringBuffer;
 }
