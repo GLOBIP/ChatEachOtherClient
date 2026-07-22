@@ -76,6 +76,8 @@ void makeMainWindow(Server &Internet, int socket) {
   refresh();
   new_win = create_newwin(height, width, starty, startx);
   under_win = create_newwin(5, width, LINES - 5, startx);
+  nodelay(under_win, true);
+  nodelay(stdscr, true);
   refresh();
 
   int left = startx + 2;
