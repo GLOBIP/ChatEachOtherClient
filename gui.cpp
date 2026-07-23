@@ -64,7 +64,7 @@ void catchKeyboard(int startx, int starty, std::string &sendMessage,
   mvprintw(starty, startx + 2, sendMessage.c_str());
   refresh();
 }
-void makeMainWindow(Server &Internet, int socket) {
+void makeMainWindow(Server &Internet, int socket, files &myfiles) {
   WINDOW *new_win;
   WINDOW *under_win;
   int startx, starty, width, height;
@@ -91,11 +91,13 @@ void makeMainWindow(Server &Internet, int socket) {
     // read server input
     std::string message1 = Internet.readValue(socket);
     if (!message1.empty()) {
+      myfiles.sendFile(message1);
       drawOnScreen(right, writeHeigth, message1.c_str());
       writeHeigth -= 3;
     } // write input from keyboard
     catchKeyboard(startx, LINES - 3, sendMessage, writeMessage);
     if (writeMessage == 2) {
+      myfiles.sendFile(sendMessage);
       drawOnScreen(left, writeHeigth, sendMessage.c_str());
       writeHeigth -= 3;
       writeMessage = 1;
@@ -117,7 +119,7 @@ void GUI::guiFunc(Server &Internet, int socket) {
   initscr();
   noecho();
   makeWindow();
-  makeMainWindow(Internet, socket);
+  makeMainWindow(Internet, socket, myfiles);
 
   endwin();
 }
