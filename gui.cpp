@@ -38,12 +38,6 @@ void makeWindow() {
   getch();
   destroy_win(my_win);
 }
-void drawOnScreen(int startx, int starty, const char *msg) {
-  move(starty, startx);
-  refresh();
-  printw(msg);
-  refresh();
-}
 
 // MAIN WINDOW
 void catchKeyboard(int startx, int starty, std::string &sendMessage,
@@ -64,7 +58,8 @@ void catchKeyboard(int startx, int starty, std::string &sendMessage,
   mvprintw(starty, startx + 2, sendMessage.c_str());
   refresh();
 }
-void makeMainWindow(Server &Internet, int socket, files &myfiles) {
+void makeMainWindow(Server &Internet, windowFileRelated &WindowRelated,
+                    int socket, files &myfiles) {
   WINDOW *new_win;
   WINDOW *under_win;
   int startx, starty, width, height;
@@ -91,15 +86,14 @@ void makeMainWindow(Server &Internet, int socket, files &myfiles) {
     // read server input
     std::string message1 = Internet.readValue(socket);
     if (!message1.empty()) {
-      myfiles.sendFile(message1);
-      drawOnScreen(right, writeHeigth, message1.c_str());
-      writeHeigth -= 3;
+      myfiles.sendFileServer(message1);
+      WindowRelated.putReadIntoScreen(message1, left, right, writeHeigth);
     } // write input from keyboard
     catchKeyboard(startx, LINES - 3, sendMessage, writeMessage);
     if (writeMessage == 2) {
-      myfiles.sendFile(sendMessage);
-      drawOnScreen(left, writeHeigth, sendMessage.c_str());
-      writeHeigth -= 3;
+      myfiles.sendFileClient(sendMessage);
+
+      WindowRelated.putReadIntoScreen(sendMessage, left, right, writeHeigth);
       writeMessage = 1;
       sendMessage = "";
     }
@@ -119,7 +113,7 @@ void GUI::guiFunc(Server &Internet, int socket) {
   initscr();
   noecho();
   makeWindow();
-  makeMainWindow(Internet, socket, myfiles);
+  makeMainWindow(Internet, myWindow, socket, myfiles);
 
   endwin();
 }

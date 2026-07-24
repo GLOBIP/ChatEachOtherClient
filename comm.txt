@@ -1,4 +1,28 @@
-siema klient!
-o siema server!
-Fajnie cie widziec wiesz?
-wiem wiem
+Server
+Thu Jul 23 20:36:43 2026
+siema
+Client
+Thu Jul 23 20:36:48 2026
+
+siema to ja klient
+Server
+Thu Jul 23 20:36:51 2026
+a to ta sigma
+Server
+
+Client
+Thu Jul 23 21:45:04 2026
+
+siema
+Server
+Thu Jul 23 21:50:01 2026
+siema
+Server
+Fri Jul 24 13:37:15 2026
+siema
+Server
+Fri Jul 24 13:37:46 2026
+siema
+Server
+Fri Jul 24 13:42:49 2026
+siema
