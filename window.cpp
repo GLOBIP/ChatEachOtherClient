@@ -1,5 +1,6 @@
 #include "ncurses.h"
 #include "server.h"
+#include <cstring>
 #include <fstream>
 void checkRead(char &Who, std::string zdanie) {
   if (zdanie == "Client")
@@ -7,28 +8,36 @@ void checkRead(char &Who, std::string zdanie) {
   else if (zdanie == "Server")
     Who = 'S';
 }
-void windowFileRelated::putReadIntoScreen(std::string message, int left,
-                                          int right, int &starty) {
+void windowFileRelated::putReadIntoScreen(std::string message, int &starty,
+                                          WindowParts *MyParts) {
 
   std::ifstream plikOtworz("comm.txt", std::ios::in);
   int y{};
   std::string zdanie = "";
-
   char WhosMessage{};
   while (std::getline(plikOtworz, zdanie)) {
     checkRead(WhosMessage, zdanie);
 
     if (WhosMessage == 'C')
-      drawOnScreen(left, starty, zdanie.c_str());
+      drawOnScreen(MyParts->left, MyParts, starty, zdanie.c_str());
     else if (WhosMessage == 'S')
 
-      drawOnScreen(right, starty, zdanie.c_str());
+      drawOnScreen(MyParts->right, MyParts, starty, zdanie.c_str());
     starty -= 1;
   }
   refresh();
 }
-void windowFileRelated::drawOnScreen(int startx, int starty, const char *msg) {
-  move(starty, startx);
+void windowFileRelated::drawOnScreen(int side, WindowParts *MyParts, int starty,
+                                     const char *msg) {
+  int right = MyParts->startx + MyParts->width;
+  for (;;) {
+    if (side + strlen(msg) >= right) {
+      side--;
+    } else {
+      break;
+    }
+  }
+  move(starty, side);
   refresh();
   printw(msg);
   refresh();

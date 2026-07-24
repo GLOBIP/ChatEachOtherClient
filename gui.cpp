@@ -13,13 +13,8 @@ WINDOW *create_newwin(int height, int width, int starty, int startx) {
 
   return local_win;
 }
-void destroy_win(WINDOW *local_win) {
 
-  wborder(local_win, ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ');
-  wrefresh(local_win);
-  delwin(local_win);
-}
-void makeWindow() {
+void makeWindow(windowShowProgra &myWindowProgram) {
   WINDOW *my_win;
   int startx, starty, width, height;
   int ch;
@@ -36,48 +31,29 @@ void makeWindow() {
   const char *message2 = "Press a key to continue";
   mvprintw(starty + 2, startx + strlen(message2) / 6, message2);
   getch();
-  destroy_win(my_win);
+  myWindowProgram.destroy_win(my_win);
 }
 
 // MAIN WINDOW
-void catchKeyboard(int startx, int starty, std::string &sendMessage,
-                   short &message) {
-  int letter;
 
-  letter = getch();
-  if (letter == 10 || letter == KEY_ENTER) {
-    message = 2;
-    return;
-  } else if (letter == 127 || letter == KEY_BACKSPACE) {
-    if (!sendMessage.empty())
-      sendMessage.pop_back();
-  } else if (letter != ERR)
-    sendMessage.push_back(letter);
-  clrtoeol();
-  move(starty, startx + 2);
-  mvprintw(starty, startx + 2, sendMessage.c_str());
-  refresh();
-}
 void makeMainWindow(Server &Internet, windowFileRelated &WindowRelated,
-                    int socket, files &myfiles) {
+                    int socket, files &myfiles,
+                    windowShowProgra &myWindowProgram) {
+
   WINDOW *new_win;
   WINDOW *under_win;
-  int startx, starty, width, height;
-  int ch;
-  height = LINES - 5;
-  width = COLS - 10;
-  starty = 5;  /* Calculating for a center placement */
-  startx = 10; /* of the window		*/
+  WindowParts windowVariables;
+  WindowParts *cptr = &windowVariables;
 
   refresh();
-  new_win = create_newwin(height, width, starty, startx);
-  under_win = create_newwin(5, width, LINES - 5, startx);
+  new_win = create_newwin(windowVariables.height, windowVariables.width,
+                          windowVariables.starty, windowVariables.startx);
+  under_win = create_newwin(5, windowVariables.width, LINES - 5,
+                            windowVariables.startx);
   nodelay(under_win, true);
   nodelay(stdscr, true);
   refresh();
 
-  int left = startx + 2;
-  int right = width - 4;
   int writeHeigth = LINES - 6;
   curs_set(0);
   std::string sendMessage = "";
@@ -87,13 +63,14 @@ void makeMainWindow(Server &Internet, windowFileRelated &WindowRelated,
     std::string message1 = Internet.readValue(socket);
     if (!message1.empty()) {
       myfiles.sendFileServer(message1);
-      WindowRelated.putReadIntoScreen(message1, left, right, writeHeigth);
+      WindowRelated.putReadIntoScreen(message1, writeHeigth, cptr);
     } // write input from keyboard
-    catchKeyboard(startx, LINES - 3, sendMessage, writeMessage);
+    myWindowProgram.catchKeyboard(windowVariables.startx, LINES - 3,
+                                  sendMessage, writeMessage);
     if (writeMessage == 2) {
       myfiles.sendFileClient(sendMessage);
 
-      WindowRelated.putReadIntoScreen(sendMessage, left, right, writeHeigth);
+      WindowRelated.putReadIntoScreen(sendMessage, writeHeigth, cptr);
       writeMessage = 1;
       sendMessage = "";
     }
@@ -105,15 +82,15 @@ void makeMainWindow(Server &Internet, windowFileRelated &WindowRelated,
   // writeHeigth -= 3;
 
   getch();
-  destroy_win(under_win);
-  destroy_win(new_win);
+  myWindowProgram.destroy_win(under_win);
+  myWindowProgram.destroy_win(new_win);
 }
 
 void GUI::guiFunc(Server &Internet, int socket) {
   initscr();
   noecho();
-  makeWindow();
-  makeMainWindow(Internet, myWindow, socket, myfiles);
+  makeWindow(myWindowProgram);
+  makeMainWindow(Internet, myWindow, socket, myfiles, myWindowProgram);
 
   endwin();
 }
