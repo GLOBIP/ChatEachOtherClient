@@ -1,12 +1,12 @@
 #include "ncurses.h"
 #include "server.h"
 
-void windowShowProgra::drawOnScreen(int startx, int starty, const char *msg) {
+/*void windowShowProgra::drawOnScreen(int startx, int starty, const char *msg) {
   move(starty, startx);
   refresh();
   printw(msg);
   refresh();
-}
+}*/
 void windowShowProgra::destroy_win(WINDOW *local_win) {
 
   wborder(local_win, ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ');

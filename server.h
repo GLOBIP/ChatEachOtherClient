@@ -11,7 +11,7 @@ public:
 };
 class windowShowProgra {
 public:
-  void drawOnScreen(int startx, int starty, const char *msg);
+  // void drawOnScreen(int startx, int &starty, const char *msg);
   void destroy_win(WINDOW *local_win);
   void catchKeyboard(int startx, int starty, std::string &sendMessage,
                      short &message);
@@ -26,7 +26,7 @@ class windowFileRelated {
 public:
   void putReadIntoScreen(std::string message, int &starty,
                          WindowParts *MyParts);
-  void drawOnScreen(int side, WindowParts *MyParts, int starty,
+  void drawOnScreen(int side, WindowParts *MyParts, int &starty,
                     const char *msg);
 };
 struct WindowParts {
