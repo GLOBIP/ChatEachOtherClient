@@ -14,31 +14,27 @@ Client
 Sat Jul 25 15:42:43 2026
 
 siema
-Client
-Sat Jul 25 15:43:04 2026
 
+Server
+Sat Jul 25 15:46:28 2026
+siema
+Server
+Sat Jul 25 18:17:14 2026
 siema
 Client
-Sat Jul 25 15:43:17 2026
+Sat Jul 25 18:19:43 2026
 
 siema
-Client
-Sat Jul 25 15:43:28 2026
-
-
-Client
-Sat Jul 25 15:43:30 2026
-
-
-Client
-Sat Jul 25 15:43:31 2026
-
-
-Client
-Sat Jul 25 15:43:55 2026
-
+Server
+Sat Jul 25 18:26:13 2026
+sie
+Server
+Sat Jul 25 18:28:07 2026
+siema
+Server
+Sat Jul 25 18:29:33 2026
 siema
 Client
-Sat Jul 25 15:43:59 2026
+Sat Jul 25 18:38:13 2026
 
-
+siem
