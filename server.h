@@ -8,6 +8,7 @@ public:
   std::string readValue(int socket);
   int initilizeNetwork();
   void closeNetwork(int socket);
+  void sendValue(int socket, const char *message);
 };
 class windowShowProgra {
 public:

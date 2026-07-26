@@ -14,7 +14,7 @@ int Server::initilizeNetwork() {
   // specifying address
   sockaddr_in serverAddress;
   serverAddress.sin_family = AF_INET;
-  serverAddress.sin_port = htons(49157);
+  serverAddress.sin_port = htons(49159);
   serverAddress.sin_addr.s_addr = INADDR_ANY;
 
   // sending connection request
@@ -29,7 +29,9 @@ void Server::closeNetwork(int clientSocket) {
   send(clientSocket, messageEnd, strlen(messageEnd), 0);
   close(clientSocket);
 }
-
+void Server::sendValue(int socket, const char *message) {
+  send(socket, message, strlen(message), 0);
+}
 std::string Server::readValue(int socket) {
   char buffer[1024] = {0};
   ssize_t recieve = recv(socket, buffer, sizeof(buffer), MSG_DONTWAIT);

@@ -52,6 +52,12 @@ void putText(windowShowProgra &myWindowProgram, WindowParts *windowVariables,
   WindowRelated.putReadIntoScreen(message, height, windowVariables, new_win);
   wrefresh(new_win);
 }
+
+void writeRecievedData(std::string message1, files &myfiles,
+                       windowShowProgra &myWindowProgram, WINDOW *&new_win) {
+  myfiles.sendFileServer(message1);
+  myWindowProgram.destroy_win(new_win);
+}
 void makeMainWindow(Server &Internet, windowFileRelated &WindowRelated,
                     int socket, files &myfiles,
                     windowShowProgra &myWindowProgram) {
@@ -72,25 +78,32 @@ void makeMainWindow(Server &Internet, windowFileRelated &WindowRelated,
       create_newwin(windowVariables.under_window_height, windowVariables.width,
                     windowVariables.height, windowVariables.startx);
   nodelay(new_win, true);
+  nodelay(under_win, true);
+  nodelay(stdscr, true);
   wrefresh(new_win);
 
   wrefresh(new_win);
   while (writeMessage) {
-    // read server input
+    // read server input otherPc
     std::string message1 = Internet.readValue(socket);
     if (!message1.empty()) {
-      myfiles.sendFileServer(message1);
+      writeRecievedData(message1, myfiles, myWindowProgram, new_win);
+      putText(myWindowProgram, cptr, textHeight, sendMessage, new_win,
+              WindowRelated);
     } // write input from keyboard
     myWindowProgram.catchKeyboard(windowVariables, sendMessage, writeMessage,
                                   under_win);
     if (writeMessage == 2) {
-      myfiles.sendFileClient(sendMessage);
-
+      Internet.sendValue(
+          socket, sendMessage.c_str());    // send text to be written by client
+      myfiles.sendFileClient(sendMessage); // writes into our file chat
+                                           // show file protocol
       myWindowProgram.destroy_win(new_win);
       putText(myWindowProgram, cptr, textHeight, sendMessage, new_win,
               WindowRelated);
       writeMessage = 1;
       sendMessage = "";
+      // end
     }
 
     wclrtoeol(under_win);
