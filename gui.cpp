@@ -82,6 +82,7 @@ void makeMainWindow(Server &Internet, windowFileRelated &WindowRelated,
   nodelay(stdscr, true);
   wrefresh(new_win);
 
+  keypad(under_win, TRUE);
   wrefresh(new_win);
   while (writeMessage) {
     // read server input otherPc
@@ -92,7 +93,7 @@ void makeMainWindow(Server &Internet, windowFileRelated &WindowRelated,
               WindowRelated);
     } // write input from keyboard
     myWindowProgram.catchKeyboard(windowVariables, sendMessage, writeMessage,
-                                  under_win);
+                                  under_win, textHeight);
     if (writeMessage == 2) {
       Internet.sendValue(
           socket, sendMessage.c_str());    // send text to be written by client
@@ -104,6 +105,11 @@ void makeMainWindow(Server &Internet, windowFileRelated &WindowRelated,
       writeMessage = 1;
       sendMessage = "";
       // end
+    } else if (writeMessage == 4) {
+      myWindowProgram.destroy_win(new_win); // show chat protocol
+      putText(myWindowProgram, cptr, textHeight, sendMessage, new_win,
+              WindowRelated);
+      writeMessage = 1;
     }
 
     wclrtoeol(under_win);
@@ -120,7 +126,10 @@ void makeMainWindow(Server &Internet, windowFileRelated &WindowRelated,
 
 void GUI::guiFunc(Server &Internet, int socket) {
   initscr();
+
+  keypad(stdscr, TRUE);
   noecho();
+  cbreak();
   makeWindow(myWindowProgram);
   makeMainWindow(Internet, myWindow, socket, myfiles, myWindowProgram);
 

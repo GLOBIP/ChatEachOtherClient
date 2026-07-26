@@ -17,7 +17,7 @@ public:
 
   WINDOW *create_newwin(int height, int width, int starty, int startx);
   void catchKeyboard(WindowParts under_winParts, std::string &sendMessage,
-                     short &message, WINDOW *under_win);
+                     short &message, WINDOW *under_win, int &textHeight);
 };
 class files {
 public:
