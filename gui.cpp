@@ -15,27 +15,43 @@ WINDOW *create_newwin(int height, int width, int starty, int startx) {
 }
 
 void makeWindow(windowShowProgra &myWindowProgram) {
+
+  struct FirstIpWindow {
+    int height = 10;
+    int width = 30;
+    int starty = (LINES - height) / 2; /* Calculating for a center placement */
+    int startx = (COLS - width) / 2;   /* of the window		*/
+    const char *message1 = "Welcome to Server";
+    const char *message2 = "Press a key to continue";
+  };
   WINDOW *my_win;
-  int startx, starty, width, height;
-  int ch;
-  height = 10;
-  width = 30;
-  starty = (LINES - height) / 2; /* Calculating for a center placement */
-  startx = (COLS - width) / 2;   /* of the window		*/
+
+  FirstIpWindow VarsWindow;
 
   refresh();
-  my_win = create_newwin(height, width, starty, startx);
+  my_win = create_newwin(VarsWindow.height, VarsWindow.width, VarsWindow.starty,
+                         VarsWindow.startx);
   refresh();
-  const char *message1 = "Welcome to Server";
-  mvprintw(starty + 1, startx + strlen(message1) / 2, message1);
-  const char *message2 = "Press a key to continue";
-  mvprintw(starty + 2, startx + strlen(message2) / 6, message2);
+  mvprintw(VarsWindow.starty + 1,
+           VarsWindow.startx + strlen(VarsWindow.message1) / 2,
+           VarsWindow.message1);
+  mvprintw(VarsWindow.starty + 2,
+           VarsWindow.startx + strlen(VarsWindow.message2) / 6,
+           VarsWindow.message2);
   getch();
   myWindowProgram.destroy_win(my_win);
 }
 
 // MAIN WINDOW
-
+void putText(windowShowProgra &myWindowProgram, WindowParts *windowVariables,
+             int height, std::string message, WINDOW *&new_win,
+             windowFileRelated &WindowRelated) {
+  new_win = myWindowProgram.create_newwin(
+      windowVariables->upper_window_height, windowVariables->width,
+      windowVariables->starty, windowVariables->startx);
+  WindowRelated.putReadIntoScreen(message, height, windowVariables, new_win);
+  wrefresh(new_win);
+}
 void makeMainWindow(Server &Internet, windowFileRelated &WindowRelated,
                     int socket, files &myfiles,
                     windowShowProgra &myWindowProgram) {
@@ -44,38 +60,41 @@ void makeMainWindow(Server &Internet, windowFileRelated &WindowRelated,
   WINDOW *under_win;
   WindowParts windowVariables;
   WindowParts *cptr = &windowVariables;
-
-  refresh();
-  new_win = create_newwin(windowVariables.height, windowVariables.width,
-                          windowVariables.starty, windowVariables.startx);
-  under_win = create_newwin(5, windowVariables.width, LINES - 5,
-                            windowVariables.startx);
-  nodelay(under_win, true);
-  nodelay(stdscr, true);
-  refresh();
-
   int writeHeigth = LINES - 6;
   curs_set(0);
   std::string sendMessage = "";
   short writeMessage{1};
+  int textHeight = windowVariables.height - 15;
+  refresh();
+  putText(myWindowProgram, cptr, textHeight, sendMessage, new_win,
+          WindowRelated);
+  under_win =
+      create_newwin(windowVariables.under_window_height, windowVariables.width,
+                    windowVariables.height, windowVariables.startx);
+  nodelay(new_win, true);
+  wrefresh(new_win);
+
+  wrefresh(new_win);
   while (writeMessage) {
     // read server input
     std::string message1 = Internet.readValue(socket);
     if (!message1.empty()) {
       myfiles.sendFileServer(message1);
-      WindowRelated.putReadIntoScreen(message1, writeHeigth, cptr);
     } // write input from keyboard
-    myWindowProgram.catchKeyboard(windowVariables.startx, LINES - 3,
-                                  sendMessage, writeMessage);
+    myWindowProgram.catchKeyboard(windowVariables, sendMessage, writeMessage,
+                                  under_win);
     if (writeMessage == 2) {
       myfiles.sendFileClient(sendMessage);
 
-      WindowRelated.putReadIntoScreen(sendMessage, writeHeigth, cptr);
+      myWindowProgram.destroy_win(new_win);
+      putText(myWindowProgram, cptr, textHeight, sendMessage, new_win,
+              WindowRelated);
       writeMessage = 1;
       sendMessage = "";
     }
 
-    refresh();
+    wclrtoeol(under_win);
+    wrefresh(under_win);
   }
 
   // drawOnScreen(right, writeHeigth, "Hello Server");
