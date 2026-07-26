@@ -50,3 +50,31 @@ Client
 Sun Jul 26 20:14:49 2026
 
 67
+Client
+Sun Jul 26 20:17:55 2026
+
+:q
+Server
+Sun Jul 26 22:48:15 2026
+siema
+Client
+Sun Jul 26 22:48:19 2026
+
+o siema
+Client
+Sun Jul 26 22:48:21 2026
+
+jak tam?
+Server
+Sun Jul 26 22:48:26 2026
+no dobrze
+Server
+Sun Jul 26 22:48:30 2026
+dobrze
+Client
+Sun Jul 26 22:48:43 2026
+
+no to dobrze
+Server
+Sun Jul 26 22:48:47 2026
+no to super

@@ -10,14 +10,15 @@ void checkRead(char &Who, std::string zdanie) {
     Who = 'S';
 }
 void windowFileRelated::putReadIntoScreen(std::string message, int &height,
-                                          WindowParts *MyParts,
-                                          WINDOW *new_win) {
+                                          WindowParts *MyParts, WINDOW *new_win,
+                                          int &bottomheightChat) {
 
   std::ifstream plikOtworz("comm.txt", std::ios::in);
   int y{};
   std::string zdanie = "";
   char WhosMessage{};
   bool isSecondTime{false};
+  int countLine{0};
   while (std::getline(plikOtworz, zdanie)) {
     checkRead(WhosMessage, zdanie);
 
@@ -37,7 +38,9 @@ if (isSecondTime) {
 
       drawOnScreen(MyParts->right, MyParts, height, zdanie.c_str(), new_win);
     height += 1;
+    countLine--;
   }
+  bottomheightChat = countLine + 5;
   wrefresh(new_win);
 }
 void windowFileRelated::drawOnScreen(int side, WindowParts *MyParts,

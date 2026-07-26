@@ -17,7 +17,8 @@ public:
 
   WINDOW *create_newwin(int height, int width, int starty, int startx);
   void catchKeyboard(WindowParts under_winParts, std::string &sendMessage,
-                     short &message, WINDOW *under_win, int &textHeight);
+                     short &message, WINDOW *under_win, int &textHeight,
+                     int bottomHeightChat);
 };
 class files {
 public:
@@ -28,7 +29,7 @@ public:
 class windowFileRelated {
 public:
   void putReadIntoScreen(std::string message, int &starty, WindowParts *MyParts,
-                         WINDOW *new_win);
+                         WINDOW *new_win, int &bottomHeightChat);
   void drawOnScreen(int side, WindowParts *MyParts, int &starty,
                     const char *msg, WINDOW *new_win);
 };

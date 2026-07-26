@@ -45,11 +45,12 @@ void makeWindow(windowShowProgra &myWindowProgram) {
 // MAIN WINDOW
 void putText(windowShowProgra &myWindowProgram, WindowParts *windowVariables,
              int height, std::string message, WINDOW *&new_win,
-             windowFileRelated &WindowRelated) {
+             windowFileRelated &WindowRelated, int &bottomHeightChat) {
   new_win = myWindowProgram.create_newwin(
       windowVariables->upper_window_height, windowVariables->width,
       windowVariables->starty, windowVariables->startx);
-  WindowRelated.putReadIntoScreen(message, height, windowVariables, new_win);
+  WindowRelated.putReadIntoScreen(message, height, windowVariables, new_win,
+                                  bottomHeightChat);
   wrefresh(new_win);
 }
 
@@ -69,11 +70,12 @@ void makeMainWindow(Server &Internet, windowFileRelated &WindowRelated,
   int writeHeigth = LINES - 6;
   curs_set(0);
   std::string sendMessage = "";
-  short writeMessage{1};
+  short writeMessage{3};
   int textHeight = windowVariables.height - 15;
+  int bottomHeightChat{};
   refresh();
   putText(myWindowProgram, cptr, textHeight, sendMessage, new_win,
-          WindowRelated);
+          WindowRelated, bottomHeightChat);
   under_win =
       create_newwin(windowVariables.under_window_height, windowVariables.width,
                     windowVariables.height, windowVariables.startx);
@@ -90,10 +92,10 @@ void makeMainWindow(Server &Internet, windowFileRelated &WindowRelated,
     if (!message1.empty()) {
       writeRecievedData(message1, myfiles, myWindowProgram, new_win);
       putText(myWindowProgram, cptr, textHeight, sendMessage, new_win,
-              WindowRelated);
+              WindowRelated, bottomHeightChat);
     } // write input from keyboard
     myWindowProgram.catchKeyboard(windowVariables, sendMessage, writeMessage,
-                                  under_win, textHeight);
+                                  under_win, textHeight, bottomHeightChat);
     if (writeMessage == 2) {
       Internet.sendValue(
           socket, sendMessage.c_str());    // send text to be written by client
@@ -101,14 +103,14 @@ void makeMainWindow(Server &Internet, windowFileRelated &WindowRelated,
                                            // show file protocol
       myWindowProgram.destroy_win(new_win);
       putText(myWindowProgram, cptr, textHeight, sendMessage, new_win,
-              WindowRelated);
+              WindowRelated, bottomHeightChat);
       writeMessage = 1;
       sendMessage = "";
       // end
     } else if (writeMessage == 4) {
       myWindowProgram.destroy_win(new_win); // show chat protocol
       putText(myWindowProgram, cptr, textHeight, sendMessage, new_win,
-              WindowRelated);
+              WindowRelated, bottomHeightChat);
       writeMessage = 1;
     }
 
