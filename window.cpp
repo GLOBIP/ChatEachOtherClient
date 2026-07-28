@@ -23,21 +23,21 @@ void windowFileRelated::putReadIntoScreen(std::string message, int &height,
     checkRead(WhosMessage, zdanie);
 
     bool clientServerOr = (zdanie == "Client" || zdanie == "Server");
-    /*
-if (clientServerOr) {
-  isSecondTime = true;
-  continue;
-}
-if (isSecondTime) {
-  isSecondTime = false;
-  continue;
-}*/
+
+    if (clientServerOr) {
+      isSecondTime = true;
+      continue;
+    }
+    if (isSecondTime) {
+      isSecondTime = false;
+      continue;
+    }
     if (WhosMessage == 'C')
       drawOnScreen(MyParts->left, MyParts, height, zdanie.c_str(), new_win);
     else if (WhosMessage == 'S')
 
       drawOnScreen(MyParts->right, MyParts, height, zdanie.c_str(), new_win);
-    height += 1;
+    height += 5;
     countLine--;
   }
   bottomheightChat = countLine + 5;
@@ -99,17 +99,29 @@ void windowFileRelated::drawOnScreen(int side, WindowParts *MyParts,
     heightVec.push_back(height);
     height++;
   }
+  WINDOW *textWindow; // pointer do jednego okna
+  bool once{true};
   for (int i{}; i < tesktWriteVec.size(); i++) {
     if (heightVec.at(i) < 1) {
       continue;
       // text is too height , save it in another file?
-    } else if (heightVec.at(i) + 2 > MyParts->upper_window_height) {
+    } else if (heightVec.at(i) + 2 > MyParts->upper_window_height + 4) {
       continue;
     }
-    wmove(new_win, heightVec.at(i), sideVec.at(i));
+    if (once) {
+      textWindow = subwin(
+          new_win, 3 * tesktWriteVec.size(),
+          tesktWriteVec.at(0).size() +
+              5, // takes tekstwrite num and *3 // width is size of first plus 5
+          heightVec.at(0) - 5, // height is height of first - 5 on the top
+          sideVec.at(0));      //  and side is side
+      box(textWindow, 0, 0);   /* 0, 0 gives default characters
+                                * for the vertical and horizontal
+                                * lines			*/
+    }
     wrefresh(new_win);
-    wprintw(new_win, tesktWriteVec.at(i).c_str());
+    mvwprintw(textWindow, 1, 3, tesktWriteVec.at(i).c_str());
     //    wprintw(tesktWriteVec.at(i).c_str());
-    wrefresh(new_win);
+    wrefresh(textWindow);
   }
 }

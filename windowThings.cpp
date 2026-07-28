@@ -16,7 +16,7 @@ void windowShowProgra::destroy_win(WINDOW *local_win) {
 void windowShowProgra::catchKeyboard(WindowParts under_winParts,
                                      std::string &sendMessage, short &message,
                                      WINDOW *under_win, int &textHeight,
-                                     int bottomHeightChat) {
+                                     int bottomHeightChat, int copytextHeight) {
 
   int letter;
 
@@ -36,6 +36,9 @@ void windowShowProgra::catchKeyboard(WindowParts under_winParts,
     message = 4;
   } else if (letter == KEY_RIGHT || message == 3) {
     textHeight = bottomHeightChat;
+    message = 4;
+  } else if (letter == KEY_LEFT) {
+    textHeight = copytextHeight;
     message = 4;
   } else if (letter == '|')
     message = 0;

@@ -72,6 +72,7 @@ void makeMainWindow(Server &Internet, windowFileRelated &WindowRelated,
   std::string sendMessage = "";
   short writeMessage{3};
   int textHeight = windowVariables.height - 15;
+  int copytextHeight = textHeight;
   int bottomHeightChat{};
   refresh();
   putText(myWindowProgram, cptr, textHeight, sendMessage, new_win,
@@ -95,7 +96,8 @@ void makeMainWindow(Server &Internet, windowFileRelated &WindowRelated,
               WindowRelated, bottomHeightChat);
     } // write input from keyboard
     myWindowProgram.catchKeyboard(windowVariables, sendMessage, writeMessage,
-                                  under_win, textHeight, bottomHeightChat);
+                                  under_win, textHeight, bottomHeightChat,
+                                  copytextHeight);
     if (writeMessage == 2) {
       Internet.sendValue(
           socket, sendMessage.c_str());    // send text to be written by client
