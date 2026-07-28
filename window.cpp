@@ -19,6 +19,7 @@ void windowFileRelated::putReadIntoScreen(std::string message, int &height,
   char WhosMessage{};
   bool isSecondTime{false};
   int countLine{0};
+  int padding{5};
   while (std::getline(plikOtworz, zdanie)) {
     checkRead(WhosMessage, zdanie);
 
@@ -37,10 +38,10 @@ void windowFileRelated::putReadIntoScreen(std::string message, int &height,
     else if (WhosMessage == 'S')
 
       drawOnScreen(MyParts->right, MyParts, height, zdanie.c_str(), new_win);
-    height += 5;
-    countLine--;
+    height += padding;
+    countLine -= padding;
   }
-  bottomheightChat = countLine + 5;
+  bottomheightChat = countLine + padding * 3;
   wrefresh(new_win);
 }
 void windowFileRelated::drawOnScreen(int side, WindowParts *MyParts,

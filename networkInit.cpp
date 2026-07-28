@@ -23,8 +23,7 @@ int Server::initilizeNetwork() {
   // sending connection request
   connect(clientSocket, (struct sockaddr *)&serverAddress,
           sizeof(serverAddress));
-  const char *hello = "hello";
-  send(clientSocket, hello, strlen(hello), 0);
+
   return clientSocket;
 }
 void Server::closeNetwork(int clientSocket) {

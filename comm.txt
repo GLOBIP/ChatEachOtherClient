@@ -78,3 +78,42 @@ no to dobrze
 Server
 Sun Jul 26 22:48:47 2026
 no to super
+Client
+Tue Jul 28 16:00:14 2026
+
+siema
+Server
+Tue Jul 28 16:00:17 2026
+o siema
+Server
+Tue Jul 28 16:00:21 2026
+halo
+Server
+Tue Jul 28 16:00:27 2026
+no siema
+Client
+Tue Jul 28 16:00:34 2026
+
+jak tam?
+Server
+Tue Jul 28 16:10:01 2026
+siema
+Client
+Tue Jul 28 16:10:07 2026
+
+siema
+Client
+Tue Jul 28 16:11:34 2026
+
+siema
+Client
+Tue Jul 28 16:11:36 2026
+
+jak tam?
+Server
+Tue Jul 28 16:12:44 2026
+dobrzea u ciebie?
+Client
+Tue Jul 28 16:12:48 2026
+
+tez dobrze

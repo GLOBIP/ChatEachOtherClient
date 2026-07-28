@@ -106,7 +106,7 @@ void makeMainWindow(Server &Internet, windowFileRelated &WindowRelated,
       myWindowProgram.destroy_win(new_win);
       putText(myWindowProgram, cptr, textHeight, sendMessage, new_win,
               WindowRelated, bottomHeightChat);
-      writeMessage = 1;
+      writeMessage = 3;
       sendMessage = "";
       // end
     } else if (writeMessage == 4) {
