@@ -19,9 +19,10 @@ int Server::initilizeNetwork(int port, const char *addressIP) {
   serverAddress.sin_addr.s_addr = inet_addr(addressIP);
 
   // sending connection request
-  connect(clientSocket, (struct sockaddr *)&serverAddress,
-          sizeof(serverAddress));
-
+  int connection = connect(clientSocket, (struct sockaddr *)&serverAddress,
+                           sizeof(serverAddress));
+  if (connection != 0)
+    clientSocket = -1;
   return clientSocket;
 }
 void Server::closeNetwork(int clientSocket) { close(clientSocket); }

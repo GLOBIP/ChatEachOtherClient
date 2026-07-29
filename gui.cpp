@@ -70,7 +70,6 @@ void makeMainWindow(Server &Internet, windowFileRelated &WindowRelated,
   WindowParts windowVariables;
   WindowParts *cptr = &windowVariables;
   int writeHeigth = LINES - 6;
-  curs_set(0);
   std::string sendMessage = "";
   short writeMessage{3};
   int textHeight = windowVariables.height - 15;
@@ -136,9 +135,11 @@ void GUI::guiFunc(Server &Internet) {
   keypad(stdscr, TRUE);
   noecho();
   cbreak();
+  curs_set(0);
   int socket{};
   makeWindow(myWindowProgram, Internet, socket);
-  makeMainWindow(Internet, myWindow, socket, myfiles, myWindowProgram);
+  if (socket != -1)
+    makeMainWindow(Internet, myWindow, socket, myfiles, myWindowProgram);
 
   endwin();
   Internet.closeNetwork(socket);
