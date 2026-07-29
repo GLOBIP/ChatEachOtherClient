@@ -34,10 +34,12 @@ void windowFileRelated::putReadIntoScreen(std::string message, int &height,
       continue;
     }
     if (WhosMessage == 'C')
-      drawOnScreen(MyParts->left, MyParts, height, zdanie.c_str(), new_win);
+      drawOnScreen(MyParts->left, MyParts, height, zdanie.c_str(), new_win,
+                   "You");
     else if (WhosMessage == 'S')
 
-      drawOnScreen(MyParts->right, MyParts, height, zdanie.c_str(), new_win);
+      drawOnScreen(MyParts->right, MyParts, height, zdanie.c_str(), new_win,
+                   "other");
     height += padding;
     countLine -= padding;
   }
@@ -46,7 +48,7 @@ void windowFileRelated::putReadIntoScreen(std::string message, int &height,
 }
 void windowFileRelated::drawOnScreen(int side, WindowParts *MyParts,
                                      int &height, const char *msg,
-                                     WINDOW *new_win) {
+                                     WINDOW *new_win, std::string who) {
   std::string tekst = msg;
   int primarySide = side;
   std::string tekst2 = "";
@@ -119,6 +121,7 @@ void windowFileRelated::drawOnScreen(int side, WindowParts *MyParts,
       box(textWindow, 0, 0);   /* 0, 0 gives default characters
                                 * for the vertical and horizontal
                                 * lines			*/
+      mvwprintw(textWindow, 0, 0, who.c_str());
     }
     wrefresh(new_win);
     mvwprintw(textWindow, 1, 3, tesktWriteVec.at(i).c_str());

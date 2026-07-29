@@ -117,3 +117,14 @@ Client
 Tue Jul 28 16:12:48 2026
 
 tez dobrze
+Client
+Tue Jul 28 21:54:19 2026
+
+no to dobrze
+Server
+Tue Jul 28 21:54:22 2026
+no wiem
+Client
+Tue Jul 28 21:54:25 2026
+
+siema

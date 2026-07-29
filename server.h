@@ -31,7 +31,7 @@ public:
   void putReadIntoScreen(std::string message, int &starty, WindowParts *MyParts,
                          WINDOW *new_win, int &bottomHeightChat);
   void drawOnScreen(int side, WindowParts *MyParts, int &starty,
-                    const char *msg, WINDOW *new_win);
+                    const char *msg, WINDOW *new_win, std::string who);
 };
 struct WindowParts {
 
