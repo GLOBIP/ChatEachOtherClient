@@ -2,6 +2,7 @@
 #include <arpa/inet.h>
 #include <cstring>
 #include <iostream>
+#include <ncurses.h>
 #include <netinet/in.h>
 #include <stdlib.h>
 #include <sys/socket.h>
@@ -21,8 +22,14 @@ int Server::initilizeNetwork(int port, const char *addressIP) {
   // sending connection request
   int connection = connect(clientSocket, (struct sockaddr *)&serverAddress,
                            sizeof(serverAddress));
-  if (connection != 0)
+  std::string message = "Connected to ";
+  message += addressIP;
+  mvprintw(1, 1, message.c_str());
+  refresh();
+
+  if (connection == -1)
     clientSocket = -1;
+
   return clientSocket;
 }
 void Server::closeNetwork(int clientSocket) { close(clientSocket); }
