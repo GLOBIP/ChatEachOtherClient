@@ -6,9 +6,10 @@ class Server {
 
 public:
   std::string readValue(int socket);
-  int initilizeNetwork();
+  int initilizeNetwork(int port);
   void closeNetwork(int socket);
   void sendValue(int socket, const char *message);
+  std::string catchInput(WINDOW *my_win);
 };
 class windowShowProgra {
 public:
@@ -50,5 +51,5 @@ class GUI {
   windowShowProgra myWindowProgram;
 
 public:
-  void guiFunc(Server &Internet, int socket);
+  void guiFunc(Server &Internet);
 };

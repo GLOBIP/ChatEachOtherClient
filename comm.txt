@@ -1,130 +1,21 @@
 Client
-Thu Jul 23 20:36:43 2026
-siema byczku jak tam? dobrze nie dobrze czy jakos sobie bo ja niewiem bo sie ciekawilem i niewie
-Server
-Thu Jul 23 20:36:43 2026
-siema byczku jak tam? dobrze nie dobrze czy jakos sobie bo ja niewiem bo
-
-Client
-Sun Jul 26 15:58:36 2026
-
+Wed Jul 29 14:59:18 2026
 siema
 Client
-Sun Jul 26 15:58:42 2026
-
-siema
-Server
-Sun Jul 26 15:59:38 2026
-siema
-Client
-Sun Jul 26 15:59:39 2026
-
-siema
-Server
-Sun Jul 26 16:01:07 2026
-siema
-Client
-Sun Jul 26 18:43:25 2026
-
-siema
-Server
-Sun Jul 26 19:37:03 2026
-siema
-Client
-Sun Jul 26 19:41:21 2026
-
-siema
-Client
-Sun Jul 26 19:42:18 2026
-
-siema
-Client
-Sun Jul 26 20:14:43 2026
-
-siema
-Client
-Sun Jul 26 20:14:47 2026
-
-siema
-Client
-Sun Jul 26 20:14:49 2026
-
-67
-Client
-Sun Jul 26 20:17:55 2026
-
-:q
-Server
-Sun Jul 26 22:48:15 2026
-siema
-Client
-Sun Jul 26 22:48:19 2026
-
-o siema
-Client
-Sun Jul 26 22:48:21 2026
-
+Wed Jul 29 14:59:20 2026
 jak tam?
 Server
-Sun Jul 26 22:48:26 2026
+Wed Jul 29 14:59:28 2026
 no dobrze
 Server
-Sun Jul 26 22:48:30 2026
+Wed Jul 29 14:59:31 2026
+jak u ciebie?
+Client
+Wed Jul 29 15:42:08 2026
 dobrze
 Client
-Sun Jul 26 22:48:43 2026
-
-no to dobrze
+Wed Jul 29 15:42:11 2026
+a u ciebie
 Server
-Sun Jul 26 22:48:47 2026
-no to super
-Client
-Tue Jul 28 16:00:14 2026
-
-siema
-Server
-Tue Jul 28 16:00:17 2026
-o siema
-Server
-Tue Jul 28 16:00:21 2026
-halo
-Server
-Tue Jul 28 16:00:27 2026
-no siema
-Client
-Tue Jul 28 16:00:34 2026
-
-jak tam?
-Server
-Tue Jul 28 16:10:01 2026
-siema
-Client
-Tue Jul 28 16:10:07 2026
-
-siema
-Client
-Tue Jul 28 16:11:34 2026
-
-siema
-Client
-Tue Jul 28 16:11:36 2026
-
-jak tam?
-Server
-Tue Jul 28 16:12:44 2026
-dobrzea u ciebie?
-Client
-Tue Jul 28 16:12:48 2026
-
+Wed Jul 29 15:42:14 2026
 tez dobrze
-Client
-Tue Jul 28 21:54:19 2026
-
-no to dobrze
-Server
-Tue Jul 28 21:54:22 2026
-no wiem
-Client
-Tue Jul 28 21:54:25 2026
-
-siema

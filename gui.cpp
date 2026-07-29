@@ -14,15 +14,16 @@ WINDOW *create_newwin(int height, int width, int starty, int startx) {
   return local_win;
 }
 
-void makeWindow(windowShowProgra &myWindowProgram) {
+void makeWindow(windowShowProgra &myWindowProgram, Server &NetworkStuff,
+                int &socket) {
 
   struct FirstIpWindow {
     int height = 10;
     int width = 30;
     int starty = (LINES - height) / 2; /* Calculating for a center placement */
     int startx = (COLS - width) / 2;   /* of the window		*/
-    const char *message1 = "Welcome to Server";
-    const char *message2 = "Press a key to continue";
+    const char *message1 = "Welcome to Client";
+    const char *message2 = "give a port";
   };
   WINDOW *my_win;
 
@@ -38,7 +39,8 @@ void makeWindow(windowShowProgra &myWindowProgram) {
   mvprintw(VarsWindow.starty + 2,
            VarsWindow.startx + strlen(VarsWindow.message2) / 6,
            VarsWindow.message2);
-  getch();
+  std::string port = NetworkStuff.catchInput(my_win);
+  socket = NetworkStuff.initilizeNetwork(std::stoi(port));
   myWindowProgram.destroy_win(my_win);
 }
 
@@ -128,14 +130,16 @@ void makeMainWindow(Server &Internet, windowFileRelated &WindowRelated,
   myWindowProgram.destroy_win(new_win);
 }
 
-void GUI::guiFunc(Server &Internet, int socket) {
+void GUI::guiFunc(Server &Internet) {
   initscr();
 
   keypad(stdscr, TRUE);
   noecho();
   cbreak();
-  makeWindow(myWindowProgram);
+  int socket{};
+  makeWindow(myWindowProgram, Internet, socket);
   makeMainWindow(Internet, myWindow, socket, myfiles, myWindowProgram);
 
   endwin();
+  Internet.closeNetwork(socket);
 }

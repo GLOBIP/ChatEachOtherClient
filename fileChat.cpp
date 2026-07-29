@@ -33,7 +33,6 @@ void files::sendFileClient(std::string message) {
   time(&timestamp);
   std::string time = ctime(&timestamp);
   writeToFile += time;
-  writeToFile.push_back('\n');
   writeToFile += message;
   writeToFile.push_back('\n');
   fileWrite.write(writeToFile.c_str(), writeToFile.size());
