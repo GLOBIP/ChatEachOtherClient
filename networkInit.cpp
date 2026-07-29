@@ -7,7 +7,7 @@
 #include <sys/socket.h>
 #include <sys/types.h>
 #include <unistd.h>
-int Server::initilizeNetwork(int port) {
+int Server::initilizeNetwork(int port, const char *addressIP) {
 
   int clientSocket = socket(AF_INET, SOCK_STREAM, 0);
 
@@ -16,7 +16,7 @@ int Server::initilizeNetwork(int port) {
   serverAddress.sin_family = AF_INET;
 
   serverAddress.sin_port = htons(port);
-  serverAddress.sin_addr.s_addr = INADDR_ANY;
+  serverAddress.sin_addr.s_addr = inet_addr(addressIP);
 
   // sending connection request
   connect(clientSocket, (struct sockaddr *)&serverAddress,
@@ -34,7 +34,7 @@ std::string Server::readValue(int socket) {
   std::string StringBuffer = buffer;
   return StringBuffer;
 }
-std::string Server::catchInput(WINDOW *my_win) {
+std::string Server::catchInput(WINDOW *my_win, int depent) {
   int letter;
   std::string message;
   while (true) {
@@ -42,7 +42,7 @@ std::string Server::catchInput(WINDOW *my_win) {
     if (letter == 10 || letter == KEY_ENTER) {
       std::string messageOutput = "Selected: ";
       messageOutput += message;
-      mvwprintw(my_win, 5, 3, messageOutput.c_str());
+      mvwprintw(my_win, depent, 3, messageOutput.c_str());
       wrefresh(my_win);
       return message;
     } else if (letter == 127 || letter == KEY_BACKSPACE) {
@@ -50,7 +50,7 @@ std::string Server::catchInput(WINDOW *my_win) {
     } else if (letter >= 32 && letter <= 127) {
       message.push_back(letter);
     }
-    mvwprintw(my_win, 5, 3, message.c_str());
+    mvwprintw(my_win, depent, 3, message.c_str());
     wrefresh(my_win);
   }
   clrtoeol();

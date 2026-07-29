@@ -6,10 +6,10 @@ class Server {
 
 public:
   std::string readValue(int socket);
-  int initilizeNetwork(int port);
+  int initilizeNetwork(int port, const char *addressIP);
   void closeNetwork(int socket);
   void sendValue(int socket, const char *message);
-  std::string catchInput(WINDOW *my_win);
+  std::string catchInput(WINDOW *my_win, int depent);
 };
 class windowShowProgra {
 public:

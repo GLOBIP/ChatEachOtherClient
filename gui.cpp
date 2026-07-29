@@ -24,6 +24,7 @@ void makeWindow(windowShowProgra &myWindowProgram, Server &NetworkStuff,
     int startx = (COLS - width) / 2;   /* of the window		*/
     const char *message1 = "Welcome to Client";
     const char *message2 = "give a port";
+    const char *message3 = "Give IP";
   };
   WINDOW *my_win;
 
@@ -33,14 +34,13 @@ void makeWindow(windowShowProgra &myWindowProgram, Server &NetworkStuff,
   my_win = create_newwin(VarsWindow.height, VarsWindow.width, VarsWindow.starty,
                          VarsWindow.startx);
   refresh();
-  mvprintw(VarsWindow.starty + 1,
-           VarsWindow.startx + strlen(VarsWindow.message1) / 2,
-           VarsWindow.message1);
-  mvprintw(VarsWindow.starty + 2,
-           VarsWindow.startx + strlen(VarsWindow.message2) / 6,
-           VarsWindow.message2);
-  std::string port = NetworkStuff.catchInput(my_win);
-  socket = NetworkStuff.initilizeNetwork(std::stoi(port));
+  mvwprintw(my_win, 1, 7, VarsWindow.message1);
+  mvwprintw(my_win, 2, 7, VarsWindow.message2);
+  mvwprintw(my_win, 6, 7, VarsWindow.message3);
+  wrefresh(my_win);
+  std::string port = NetworkStuff.catchInput(my_win, 4);
+  std::string IPaddr = NetworkStuff.catchInput(my_win, 7);
+  socket = NetworkStuff.initilizeNetwork(std::stoi(port), IPaddr.c_str());
   myWindowProgram.destroy_win(my_win);
 }
 
