@@ -42,10 +42,19 @@ void windowShowProgra::catchKeyboard(WindowParts under_winParts,
     message = 4;
   } else if (letter == '|')
     message = 0;
-  else if (letter >= 32 && letter <= 127) {
-    sendMessage.push_back(letter);
+  if (sendMessage.size() <= 1023) {
+    if (letter >= 32 && letter <= 127) {
+      sendMessage.push_back(letter);
+    }
+  } else {
+
+    mvwprintw(under_win, under_winParts.under_window_height / 2, 1,
+              "Too large message");
+    wclrtoeol(under_win);
+    return;
   }
-  clrtoeol();
+
+  wclrtoeol(under_win);
   wmove(under_win, under_winParts.under_window_height / 2, 1);
   mvwprintw(under_win, under_winParts.under_window_height / 2, 1, "%s",
             sendMessage.c_str());

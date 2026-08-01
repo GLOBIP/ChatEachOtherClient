@@ -5,6 +5,7 @@
 #include <ncurses.h>
 #include <netinet/in.h>
 #include <stdlib.h>
+#include <string>
 #include <sys/socket.h>
 #include <sys/types.h>
 #include <unistd.h>
@@ -102,6 +103,7 @@ std::string Server::readValue(int socket) {
   char buffer[1024] = {0};
   ssize_t recieve = recv(socket, buffer, sizeof(buffer), MSG_DONTWAIT);
   std::string StringBuffer = buffer;
+
   return StringBuffer;
 }
 std::string Server::catchInput(WINDOW *my_win, int depent) {
