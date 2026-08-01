@@ -31,8 +31,10 @@ void makeWindow(windowShowProgra &myWindowProgram, Server &NetworkStuff,
   FirstIpWindow VarsWindow;
 
   refresh();
+  init_pair(1, COLOR_BLACK, COLOR_CYAN);
   my_win = create_newwin(VarsWindow.height, VarsWindow.width, VarsWindow.starty,
                          VarsWindow.startx);
+  wbkgd(my_win, COLOR_PAIR(1));
   refresh();
   mvwprintw(my_win, 1, 7, VarsWindow.message1);
   mvwprintw(my_win, 2, 7, VarsWindow.message2);
@@ -48,9 +50,11 @@ void makeWindow(windowShowProgra &myWindowProgram, Server &NetworkStuff,
 void putText(windowShowProgra &myWindowProgram, WindowParts *windowVariables,
              int height, std::string message, WINDOW *&new_win,
              windowFileRelated &WindowRelated, int &bottomHeightChat) {
+  init_pair(3, COLOR_WHITE, COLOR_BLACK);
   new_win = myWindowProgram.create_newwin(
       windowVariables->upper_window_height, windowVariables->width,
       windowVariables->starty, windowVariables->startx);
+  wbkgd(new_win, COLOR_PAIR(3));
   WindowRelated.putReadIntoScreen(message, height, windowVariables, new_win,
                                   bottomHeightChat);
   wrefresh(new_win);
@@ -78,9 +82,11 @@ void makeMainWindow(Server &Internet, windowFileRelated &WindowRelated,
   refresh();
   putText(myWindowProgram, cptr, textHeight, sendMessage, new_win,
           WindowRelated, bottomHeightChat);
+  init_pair(4, COLOR_BLACK, COLOR_CYAN);
   under_win =
       create_newwin(windowVariables.under_window_height, windowVariables.width,
                     windowVariables.height, windowVariables.startx);
+  wbkgd(under_win, COLOR_PAIR(4));
   nodelay(new_win, true);
   nodelay(under_win, true);
   nodelay(stdscr, true);
@@ -131,7 +137,9 @@ void makeMainWindow(Server &Internet, windowFileRelated &WindowRelated,
 
 void GUI::guiFunc(Server &Internet) {
   initscr();
-
+  start_color();
+  init_pair(2, COLOR_BLACK, COLOR_BLUE);
+  bkgd(COLOR_PAIR(2));
   keypad(stdscr, TRUE);
   noecho();
   cbreak();

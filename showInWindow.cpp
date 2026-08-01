@@ -12,14 +12,20 @@ void checkRead(char &Who, std::string zdanie) {
 void windowFileRelated::putReadIntoScreen(std::string message, int &height,
                                           WindowParts *MyParts, WINDOW *new_win,
                                           int &bottomheightChat) {
-
-  std::ifstream plikOtworz("comm.txt", std::ios::in);
   int y{};
   std::string zdanie = "";
   char WhosMessage{};
   bool isSecondTime{false};
   int countLine{0};
   int padding{5};
+
+  std::ifstream plikOtworz("comm.txt", std::ios::in);
+  if (!plikOtworz.is_open()) {
+    printf("file non existing");
+    std::ofstream makeNewFile("comm.txt");
+    makeNewFile.close();
+  }
+
   while (std::getline(plikOtworz, zdanie)) {
     checkRead(WhosMessage, zdanie);
 
@@ -104,28 +110,34 @@ void windowFileRelated::drawOnScreen(int side, WindowParts *MyParts,
   }
   WINDOW *textWindow; // pointer do jednego okna
   bool once{true};
-  for (int i{}; i < tesktWriteVec.size(); i++) {
-    if (heightVec.at(i) < 1) {
-      continue;
-      // text is too height , save it in another file?
-    } else if (heightVec.at(i) + 2 > MyParts->upper_window_height + 4) {
-      continue;
+  try {
+    for (int i{}; i < tesktWriteVec.size(); i++) {
+      if (heightVec.at(i) < 1) {
+        continue;
+        // text is too height , save it in another file?
+      } else if (heightVec.at(i) + 2 > MyParts->upper_window_height + 4) {
+        continue;
+      }
+      if (once) {
+        textWindow = subwin(
+            new_win, 3 * tesktWriteVec.size(),
+            tesktWriteVec.at(0).size() + 5, // takes tekstwrite num and *3 //
+                                            // width is size of first plus 5
+            heightVec.at(0) - 5, // height is height of first - 5 on the top
+            sideVec.at(0));      //  and side is side
+        box(textWindow, 0, 0);   /* 0, 0 gives default characters
+                                  * for the vertical and horizontal
+                                  * lines			*/
+        mvwprintw(textWindow, 0, 0, who.c_str());
+      }
+      wrefresh(new_win);
+      mvwprintw(textWindow, 1, 3, tesktWriteVec.at(i).c_str());
+      //    wprintw(tesktWriteVec.at(i).c_str());
+      wrefresh(textWindow);
     }
-    if (once) {
-      textWindow = subwin(
-          new_win, 3 * tesktWriteVec.size(),
-          tesktWriteVec.at(0).size() +
-              5, // takes tekstwrite num and *3 // width is size of first plus 5
-          heightVec.at(0) - 5, // height is height of first - 5 on the top
-          sideVec.at(0));      //  and side is side
-      box(textWindow, 0, 0);   /* 0, 0 gives default characters
-                                * for the vertical and horizontal
-                                * lines			*/
-      mvwprintw(textWindow, 0, 0, who.c_str());
-    }
-    wrefresh(new_win);
-    mvwprintw(textWindow, 1, 3, tesktWriteVec.at(i).c_str());
-    //    wprintw(tesktWriteVec.at(i).c_str());
-    wrefresh(textWindow);
+  } catch (int i) {
+    printf("error while writing");
+    endwin();
+    exit(1);
   }
 }
